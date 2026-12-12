@@ -328,13 +328,13 @@ void main()
         coord0 = vec2(texcoord0.x*expanded_size.x, texcoord0.y*expanded_size.y);
         bool in_left = coord0.x < shadow_size.x + f_radius;
         bool in_right = coord0.x > shadow_size.x + frame_size.x - f_radius;
-        bool in_top = coord0.y < shadow_size.z + f_radius;
-        bool in_bottom = coord0.y > shadow_size.z + frame_size.y - f_radius;
+        bool in_bottom = coord0.y < shadow_size.z + f_radius;
+        bool in_top = coord0.y > shadow_size.z + frame_size.y - f_radius;
         //Corners
         if ((in_left || in_right) && (in_top || in_bottom)) {
-            vec2 dir = vec2(in_left ? -1.0 : 1.0, in_top ? -1.0 : 1.0);
+            vec2 dir = vec2(in_left ? -1.0 : 1.0, in_bottom ? -1.0 : 1.0);
             vec2 center = vec2(in_left ? shadow_size.x + f_radius : shadow_size.x + frame_size.x - f_radius,
-                               in_top ? shadow_size.z + f_radius : shadow_size.z + frame_size.y - f_radius);
+                               in_bottom ? shadow_size.z + f_radius : shadow_size.z + frame_size.y - f_radius);
             outColor = shapeShadowWindow(cornerShadow(coord0, center, dir, f_radius), tex, coord0, center, f_radius);
         //Left side
         } else if (coord0.x > shadow_size.x - max(f_shadow_sample_offset, outer_outline_width) && coord0.x < f_radius + shadow_size.x) {

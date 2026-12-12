@@ -238,7 +238,7 @@ LightlyShadersEffect::drawWindow(const RenderTarget &renderTarget, const RenderV
     //qCWarning(LIGHTLYSHADERS) << geo_scaled.width() << geo_scaled.height();
     m_shader->setUniform(m_locations.frameSize, QVector2D(geo_scaled.width(), geo_scaled.height()));
     m_shader->setUniform(m_locations.expandedSize, QVector2D(exp_geo_scaled.width(), exp_geo_scaled.height()));
-    m_shader->setUniform(m_locations.shadowSize, QVector3D(geo_scaled.x() - exp_geo_scaled.x(), geo_scaled.y()-exp_geo_scaled.y(), geo_scaled.y() - exp_geo_scaled.y() ));
+    m_shader->setUniform(m_locations.shadowSize, QVector3D(geo_scaled.x() - exp_geo_scaled.x(), geo_scaled.y() - exp_geo_scaled.y(), exp_geo_scaled.bottom() - geo_scaled.bottom()));
     m_shader->setUniform(m_locations.radius, float(m_size * scaleFactor));
     m_shader->setUniform(m_locations.shadowOffset, float(m_shadowOffset * scaleFactor));
     m_shader->setUniform(m_locations.innerOutlineColor, QVector4D(m_innerOutlineColor.red()/255.0,m_innerOutlineColor.green()/255.0,m_innerOutlineColor.blue()/255.0,m_innerOutlineColor.alpha()/255.0));
